@@ -1,3 +1,5 @@
+import "@/_app/styles/global.css";
+
 import type { Metadata } from "next";
 
 import { interTight, jetbrainsMono, pretendard } from "@/_app/fonts";
