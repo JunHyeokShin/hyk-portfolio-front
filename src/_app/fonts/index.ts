@@ -1,1 +1,1 @@
-export { helveticaNeue, pretendard, jetbrainsMono } from "./fonts";
+export { interTight, pretendard, jetbrainsMono } from "./fonts";
