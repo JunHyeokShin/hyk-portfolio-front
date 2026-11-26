@@ -1,6 +1,6 @@
 import "@/_app/styles/global.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { interTight, jetbrainsMono, pretendard } from "@/_app/fonts";
 import { QueryProvider } from "@/_app/query-client";
@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   },
   description: "HYK's Portfolio Website.",
   authors: [{ name: "HYK" }],
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

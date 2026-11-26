@@ -1,1 +1,55 @@
-@import "./reset.css";
+@layer reset, base;
+
+@import "./reset.css" layer(reset);
+
+@layer base {
+  :root {
+    --page-padding-block: clamp(1rem, -1.333rem + 5.833vw, 8rem);
+    --page-padding-inline: clamp(0.5rem, -12.667rem + 32.917vw, 40rem);
+
+    --font-sans: var(--font-inter-tight), var(--font-pretendard), sans-serif;
+    --font-mono: var(--font-jetbrains-mono), monospace;
+
+    --text-4xl: clamp(3.052rem, 1.965rem + 4.832vw, 6.313rem);
+    --text-3xl: clamp(2.441rem, 1.677rem + 3.399vw, 4.736rem);
+    --text-2xl: clamp(1.953rem, 1.42rem + 2.37vw, 3.553rem);
+    --text-xl: clamp(1.563rem, 1.195rem + 1.634vw, 2.665rem);
+    --text-lg: clamp(1.25rem, 1rem + 1.11vw, 1.999rem);
+    --text-base: clamp(1rem, 0.833rem + 0.741vw, 1.5rem);
+    --text-sm: clamp(0.8rem, 0.692rem + 0.482vw, 1.125rem);
+    --text-xs: clamp(0.64rem, 0.572rem + 0.302vw, 0.844rem);
+
+    --color-bg: light-dark(#fff, #000);
+    --color-text: light-dark(#252525, #d5d5d5);
+    --color-heading: light-dark(#141414, #ededed);
+
+    color-scheme: light dark;
+  }
+
+  body {
+    padding-block: var(--page-padding-block);
+    padding-inline: var(--page-padding-inline);
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
