@@ -24,9 +24,7 @@ export async function ProjectDetailPage({ params }: PageProps<"/projects/[slug]"
   return (
     <main>
       <ScrollToHash />
-      <article>
-        <Markdown source={project.content} />
-      </article>
+      <Markdown source={project.content} />
     </main>
   );
 }

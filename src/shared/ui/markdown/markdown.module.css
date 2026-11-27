@@ -1,0 +1,186 @@
+.markdown {
+  --code-bg: color-mix(in srgb, currentColor 10%, transparent);
+  --muted: color-mix(in srgb, currentColor 50%, transparent);
+  --border: 1px solid var(--muted);
+  --radius: calc(var(--text-base) * 0.25);
+
+  font-size: var(--text-base);
+  font-weight: 300;
+  overflow-wrap: break-word;
+}
+
+.markdown * {
+  margin: revert;
+}
+
+.markdown > :first-child,
+.markdown > :first-child :first-child {
+  margin-block-start: 0;
+}
+
+.markdown > :last-child,
+.markdown > :last-child :last-child {
+  margin-block-end: 0;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-heading);
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+
+.markdown h1 {
+  font-size: var(--text-4xl);
+  scroll-margin-block-start: 0.67em;
+}
+
+.markdown h2 {
+  font-size: var(--text-3xl);
+  scroll-margin-block-start: 0.83em;
+}
+
+.markdown h3 {
+  font-size: var(--text-2xl);
+  scroll-margin-block-start: 1em;
+}
+
+.markdown h4 {
+  font-size: var(--text-xl);
+  scroll-margin-block-start: 1.33em;
+}
+
+.markdown h5 {
+  font-size: var(--text-lg);
+  scroll-margin-block-start: 1.67em;
+}
+
+.markdown h6 {
+  font-size: var(--text-base);
+  scroll-margin-block-start: 2.33em;
+}
+
+.markdown :is(b, strong, th) {
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.markdown :not(pre) > code {
+  padding-inline: 0.2em;
+  font-size: 0.85em;
+  background-color: var(--code-bg);
+  border-radius: 0.2em;
+}
+
+.markdown :is(ol, ul, blockquote) {
+  padding-inline-start: 2em;
+}
+
+.markdown li::marker {
+  color: var(--muted);
+}
+
+.markdown :global(.task-list-item) {
+  --checkbox-size: 0.5em;
+  --checkbox-gap: var(--checkbox-size);
+  --checkbox-inline-start: calc(-1 * (var(--checkbox-size) + var(--checkbox-gap)));
+  --checkbox-block-start: calc((1lh - var(--checkbox-size)) / 2);
+
+  position: relative;
+  list-style: none;
+}
+
+.markdown :global(.task-list-item) input {
+  position: absolute;
+  inset-block-start: var(--checkbox-block-start);
+  inset-inline-start: var(--checkbox-inline-start);
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  color: inherit;
+  appearance: none;
+  background: none;
+  border: var(--border);
+  border-radius: 20%;
+}
+
+.markdown :global(.task-list-item):has(> input:checked, > p > input:checked)::after {
+  position: absolute;
+  inset-block-start: calc(var(--checkbox-block-start) - var(--checkbox-size));
+  inset-inline-start: calc(var(--checkbox-inline-start) - var(--checkbox-size) / 4);
+  width: calc(var(--checkbox-size) * 2);
+  height: calc(var(--checkbox-size) * 2);
+  content: "";
+  background-color: currentColor;
+  mask: url("./check.svg") center / contain no-repeat;
+}
+
+.markdown blockquote {
+  margin-inline: 0;
+  border-inline-start: var(--border);
+}
+
+.markdown hr {
+  color: inherit;
+  border: none;
+  border-block-start: var(--border);
+}
+
+.markdown pre {
+  padding: 1em;
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  background-color: var(--code-bg);
+  border-radius: var(--radius);
+}
+
+.markdown img {
+  margin-inline: auto;
+  background-color: light-dark(#fff, #ededed);
+  border-radius: var(--radius);
+}
+
+.tableWrapper {
+  margin-block: 1em;
+  overflow-x: auto;
+}
+
+.markdown table {
+  font-size: var(--text-sm);
+  word-break: keep-all;
+  border-spacing: 0;
+}
+
+.markdown :is(th, td) {
+  padding: 0.5em 1em;
+  border-block-end: var(--border);
+}
+
+.markdown th {
+  text-align: start;
+  border-block-end-color: currentColor;
+}
+
+.markdown a:is([data-footnote-ref], [data-footnote-backref]) {
+  text-decoration-line: none;
+}
+
+.markdown a:is([data-footnote-ref], [data-footnote-backref]):hover {
+  text-decoration-line: underline;
+}
+
+.markdown a[data-footnote-ref]::before {
+  content: "[";
+}
+
+.markdown a[data-footnote-ref]::after {
+  content: "]";
+}
+
+.markdown [data-footnotes] {
+  margin-block-start: 2em;
+  padding-block-start: 1em;
+  font-size: var(--text-sm);
+  border-block-start: var(--border);
+}

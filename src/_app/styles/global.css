@@ -19,11 +19,19 @@
     --text-sm: clamp(0.8rem, 0.692rem + 0.482vw, 1.125rem);
     --text-xs: clamp(0.64rem, 0.572rem + 0.302vw, 0.844rem);
 
+    color-scheme: light dark;
     --color-bg: light-dark(#fff, #000);
     --color-text: light-dark(#252525, #d5d5d5);
     --color-heading: light-dark(#141414, #ededed);
 
-    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    text-decoration-thickness: from-font;
   }
 
   body {
@@ -32,6 +40,15 @@
     font-family: var(--font-sans);
     color: var(--color-text);
     background-color: var(--color-bg);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :is(sub, sup) {
+    font-size: 0.6em;
+    line-height: 0;
   }
 
   code,
@@ -49,7 +66,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
   border-width: 0;
+  clip-path: inset(50%);
 }

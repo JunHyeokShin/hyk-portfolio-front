@@ -3,8 +3,14 @@ import type { ComponentProps } from "react";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
+import styles from "./markdown.module.css";
+
 export function Markdown({ source }: { source: string }) {
-  return <MDXRemote source={source} options={options} components={components} onError={MarkdownError} />;
+  return (
+    <article className={styles.markdown}>
+      <MDXRemote source={source} options={options} components={components} onError={MarkdownError} />
+    </article>
+  );
 }
 
 const options: MDXRemoteOptions = {
@@ -15,13 +21,21 @@ const options: MDXRemoteOptions = {
   },
 };
 
-const components = { a: MarkdownLink };
+const components = { a: MarkdownLink, table: MarkdownTable };
 
 function MarkdownLink({ href = "", ...props }: ComponentProps<"a">) {
   if (/^(#|mailto:|tel:)/.test(href)) {
     return <a href={href} {...props} />;
   }
   return <a href={href} target="_blank" {...props} />;
+}
+
+function MarkdownTable(props: ComponentProps<"table">) {
+  return (
+    <div className={styles.tableWrapper}>
+      <table {...props} />
+    </div>
+  );
 }
 
 function MarkdownError({ error }: { error: Error }) {
