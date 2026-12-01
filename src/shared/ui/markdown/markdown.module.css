@@ -1,7 +1,4 @@
 .markdown {
-  --code-bg: color-mix(in srgb, currentColor 10%, transparent);
-  --muted: color-mix(in srgb, currentColor 50%, transparent);
-  --border: 1px solid var(--muted);
   --radius: calc(var(--text-base) * 0.25);
 
   font-size: var(--text-base);
@@ -26,7 +23,7 @@
 .markdown :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 400;
   line-height: 1.2;
-  color: var(--color-heading);
+  color: var(--color-fg-strong);
   letter-spacing: -0.03em;
   word-break: keep-all;
 }
@@ -63,14 +60,18 @@
 
 .markdown :is(b, strong, th) {
   font-weight: 500;
-  color: var(--color-heading);
+  color: var(--color-fg-strong);
+}
+
+.markdown :is(del, s) {
+  color: var(--color-fg-muted);
 }
 
 .markdown :not(pre) > code {
-  padding-inline: 0.2em;
+  padding-inline: 0.3em;
   font-size: 0.85em;
-  background-color: var(--code-bg);
-  border-radius: 0.2em;
+  background-color: var(--color-bg-muted);
+  border-radius: 0.3em;
 }
 
 .markdown :is(ol, ul, blockquote) {
@@ -78,7 +79,7 @@
 }
 
 .markdown li::marker {
-  color: var(--muted);
+  color: var(--color-fg-muted);
 }
 
 .markdown :global(.task-list-item) {
@@ -101,7 +102,7 @@
   color: inherit;
   appearance: none;
   background: none;
-  border: var(--border);
+  border: 1px solid var(--color-fg-muted);
   border-radius: 20%;
 }
 
@@ -118,26 +119,26 @@
 
 .markdown blockquote {
   margin-inline: 0;
-  border-inline-start: var(--border);
+  border-inline-start: 1px solid var(--color-border);
 }
 
 .markdown hr {
   color: inherit;
   border: none;
-  border-block-start: var(--border);
+  border-block-start: 1px solid var(--color-border);
 }
 
 .markdown pre {
   padding: 1em;
   overflow-x: auto;
   font-size: var(--text-sm);
-  background-color: var(--code-bg);
+  background-color: var(--color-bg-muted);
   border-radius: var(--radius);
 }
 
 .markdown img {
   margin-inline: auto;
-  background-color: light-dark(#fff, #ededed);
+  background-color: light-dark(lch(100 0 0), lch(95 0 0));
   border-radius: var(--radius);
 }
 
@@ -154,7 +155,7 @@
 
 .markdown :is(th, td) {
   padding: 0.5em 1em;
-  border-block-end: var(--border);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .markdown th {
@@ -163,6 +164,7 @@
 }
 
 .markdown a:is([data-footnote-ref], [data-footnote-backref]) {
+  color: var(--color-fg-muted);
   text-decoration-line: none;
 }
 
@@ -182,5 +184,5 @@
   margin-block-start: 2em;
   padding-block-start: 1em;
   font-size: var(--text-sm);
-  border-block-start: var(--border);
+  border-block-start: 1px solid var(--color-border);
 }

@@ -20,9 +20,12 @@
     --text-xs: clamp(0.64rem, 0.572rem + 0.302vw, 0.844rem);
 
     color-scheme: light dark;
-    --color-bg: light-dark(#fff, #000);
-    --color-text: light-dark(#252525, #d5d5d5);
-    --color-heading: light-dark(#141414, #ededed);
+    --color-bg: light-dark(lch(100 0 0), lch(0 0 0));
+    --color-bg-muted: light-dark(lch(92 0 0), lch(8 0 0));
+    --color-fg: light-dark(lch(15 0 0), lch(85 0 0));
+    --color-fg-strong: light-dark(lch(5 0 0), lch(95 0 0));
+    --color-fg-muted: light-dark(lch(45 0 0), lch(55 0 0));
+    --color-border: light-dark(lch(75 0 0), lch(25 0 0));
 
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -38,7 +41,7 @@
     padding-block: var(--page-padding-block);
     padding-inline: var(--page-padding-inline);
     font-family: var(--font-sans);
-    color: var(--color-text);
+    color: var(--color-fg);
     background-color: var(--color-bg);
   }
 
