@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER, type PHASE_TYPE } from "next/constants";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const nextConfig = (phase: PHASE_TYPE): NextConfig => ({
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-};
+  images: {
+    remotePatterns: [new URL("/resources/**", process.env.NEXT_PUBLIC_API_URL)],
+    qualities: [100],
+    dangerouslyAllowLocalIP: phase === PHASE_DEVELOPMENT_SERVER,
+  },
+});
 
 export default nextConfig;

@@ -1,8 +1,9 @@
 import { ApiError } from "../api-error";
 import { apiClient } from "../client";
-import type { operations } from "../schema";
+import type { components, operations } from "../schema";
 
 export type ListProjectsQuery = NonNullable<operations["listProjects"]["parameters"]["query"]>;
+export type ProjectSummaryResponse = components["schemas"]["ProjectSummaryResponse"];
 
 export async function listProjects(query?: ListProjectsQuery, signal?: AbortSignal) {
   const { data, error, response } = await apiClient.GET("/projects", {

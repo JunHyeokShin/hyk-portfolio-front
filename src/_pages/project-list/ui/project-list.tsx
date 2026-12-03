@@ -1,9 +1,11 @@
 "use client";
 
 import { useSuspenseInfiniteQuery } from "@tanstack/react-query";
-import Link from "next/link";
 
 import { projectQueries } from "@/shared/api";
+
+import { ProjectCard } from "./project-card";
+import styles from "./project-list.module.css";
 
 export function ProjectList() {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } = useSuspenseInfiniteQuery(
@@ -13,12 +15,10 @@ export function ProjectList() {
 
   return (
     <>
-      <ul>
+      <ul role="list" className={styles.list}>
         {projects.map((project) => (
           <li key={project.slug}>
-            <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-            {project.description && <p>{project.description}</p>}
-            <p>{project.createdAt}</p>
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>
