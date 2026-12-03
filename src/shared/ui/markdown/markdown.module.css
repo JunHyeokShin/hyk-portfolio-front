@@ -20,14 +20,6 @@
   margin-block-end: 0;
 }
 
-.markdown :is(h1, h2, h3, h4, h5, h6) {
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--color-fg-strong);
-  letter-spacing: -0.03em;
-  word-break: keep-all;
-}
-
 .markdown h1 {
   font-size: var(--text-4xl);
   scroll-margin-block-start: 0.67em;
@@ -58,12 +50,15 @@
   scroll-margin-block-start: 2.33em;
 }
 
-.markdown :is(b, strong, th) {
+.markdown b,
+.markdown strong,
+.markdown th {
   font-weight: 500;
   color: var(--color-fg-strong);
 }
 
-.markdown :is(del, s) {
+.markdown del,
+.markdown s {
   color: var(--color-fg-muted);
 }
 
@@ -74,7 +69,9 @@
   border-radius: 0.3em;
 }
 
-.markdown :is(ol, ul, blockquote) {
+.markdown ol,
+.markdown ul,
+.markdown blockquote {
   padding-inline-start: 2em;
 }
 
@@ -153,7 +150,8 @@
   border-spacing: 0;
 }
 
-.markdown :is(th, td) {
+.markdown th,
+.markdown td {
   padding: 0.5em 1em;
   border-block-end: 1px solid var(--color-border);
 }
@@ -163,12 +161,14 @@
   border-block-end-color: currentColor;
 }
 
-.markdown a:is([data-footnote-ref], [data-footnote-backref]) {
+.markdown a[data-footnote-ref],
+.markdown a[data-footnote-backref] {
   color: var(--color-fg-muted);
   text-decoration-line: none;
 }
 
-.markdown a:is([data-footnote-ref], [data-footnote-backref]):hover {
+.markdown a[data-footnote-ref]:hover,
+.markdown a[data-footnote-backref]:hover {
   text-decoration-line: underline;
 }
 

@@ -45,11 +45,25 @@
     background-color: var(--color-bg);
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-fg-strong);
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+
   a {
     color: inherit;
   }
 
-  :is(sub, sup) {
+  sub,
+  sup {
     font-size: 0.6em;
     line-height: 0;
   }
