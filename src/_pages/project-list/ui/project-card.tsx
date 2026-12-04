@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -12,7 +12,13 @@ import styles from "./project-card.module.css";
 // next.config.ts의 images.remotePatterns와 같은 기준이어야 함
 const OPTIMIZABLE_IMAGE_BASE_URL = new URL("/resources/", process.env.NEXT_PUBLIC_API_URL).href;
 
-export function ProjectCard({ project }: { project: ProjectSummaryResponse }) {
+export function ProjectCard({
+  project,
+  loading,
+}: {
+  project: ProjectSummaryResponse;
+  loading?: ImageProps["loading"];
+}) {
   const { slug, title, thumbnail, description } = project;
   const [failed, setFailed] = useState(false);
 
@@ -27,8 +33,9 @@ export function ProjectCard({ project }: { project: ProjectSummaryResponse }) {
           alt=""
           fill
           sizes="(max-width: 50rem) 100vw, 50vw"
-          unoptimized={unoptimized}
           onError={() => setFailed(true)}
+          loading={loading}
+          unoptimized={unoptimized}
         />
       </div>
       <div className={styles.body}>
