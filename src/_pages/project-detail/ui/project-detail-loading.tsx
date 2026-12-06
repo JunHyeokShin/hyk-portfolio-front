@@ -1,7 +1,9 @@
+import styles from "./project-detail-status.module.css";
+
 export function ProjectDetailLoading() {
   return (
-    <main>
-      <p>loading...</p>
+    <main className={styles.status}>
+      <p role="status">불러오는 중...</p>
     </main>
   );
 }

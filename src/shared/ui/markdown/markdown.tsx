@@ -40,5 +40,5 @@ function MarkdownTable(props: ComponentProps<"table">) {
 
 function MarkdownError({ error }: { error: Error }) {
   console.error(error);
-  return <p role="alert">failed to render content</p>;
+  return <p role="alert">본문을 표시하지 못했습니다.</p>;
 }
