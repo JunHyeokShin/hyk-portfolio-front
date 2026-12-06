@@ -7,8 +7,7 @@ import { projectQueries } from "@/shared/api";
 import { ProjectCard } from "./project-card";
 import styles from "./project-list.module.css";
 
-// grid-template-columns
-const EAGER_THUMBNAIL_COUNT = 2;
+const EAGER_THUMBNAIL_COUNT = 4;
 
 export function ProjectList() {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } = useSuspenseInfiniteQuery(
