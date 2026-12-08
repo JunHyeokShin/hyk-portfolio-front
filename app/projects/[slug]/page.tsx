@@ -1,1 +1,1 @@
-export { generateMetadata, ProjectDetailPage as default } from "@/_pages/project-detail";
+export { generateMetadata, ProjectDetailPage as default } from "@/_pages/project/detail";

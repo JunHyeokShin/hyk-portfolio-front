@@ -1,1 +1,1 @@
-export { ProjectDetailLoading as default } from "@/_pages/project-detail";
+export { ProjectDetailLoading as default } from "@/_pages/project/detail";

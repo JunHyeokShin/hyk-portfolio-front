@@ -1,1 +1,1 @@
-export { writeMetadata as metadata, ProjectWritePage as default } from "@/_pages/project-editor";
+export { writeMetadata as metadata, ProjectWritePage as default } from "@/_pages/project/editor";

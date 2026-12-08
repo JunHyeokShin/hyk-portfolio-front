@@ -1,1 +1,1 @@
-export { HomePage as default } from "@/_pages/home";
+export { ProjectListPage as default } from "@/_pages/project/list";

@@ -1,5 +1,4 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { projectQueries } from "@/shared/api";
@@ -7,10 +6,6 @@ import { Status } from "@/shared/ui/status";
 
 import { ProjectList } from "./project-list";
 import { ProjectListErrorBoundary } from "./project-list-error-boundary";
-
-export const metadata: Metadata = {
-  title: "Projects",
-};
 
 export function ProjectListPage() {
   return (

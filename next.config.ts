@@ -10,6 +10,7 @@ const nextConfig = (phase: PHASE_TYPE): NextConfig => ({
     qualities: [100],
     dangerouslyAllowLocalIP: phase === PHASE_DEVELOPMENT_SERVER,
   },
+  redirects: async () => [{ source: "/projects", destination: "/", permanent: false }],
 });
 
 export default nextConfig;

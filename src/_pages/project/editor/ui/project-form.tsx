@@ -41,7 +41,7 @@ export function ProjectForm({ project }: { project?: ReadProjectResponse }) {
 
   function handleDelete(slug: string) {
     if (confirm(`delete "${slug}"?`)) {
-      deleteProject.mutate({ apiKey, slug }, { onSuccess: () => startNavigation(() => router.replace("/projects")) });
+      deleteProject.mutate({ apiKey, slug }, { onSuccess: () => startNavigation(() => router.replace("/")) });
     }
   }
 
