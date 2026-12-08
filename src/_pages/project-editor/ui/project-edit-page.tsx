@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { Status } from "@/shared/ui/status";
+
 import { getProject } from "../api/get-project";
 import { ProjectForm } from "./project-form";
 
@@ -12,7 +14,7 @@ export function ProjectEditPage({ params }: PageProps<"/projects/[slug]/edit">) 
   return (
     <main>
       <h1>edit project</h1>
-      <Suspense fallback={<p>loading...</p>}>
+      <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
         {params.then(({ slug }) => (
           <ProjectEditForm slug={slug} />
         ))}

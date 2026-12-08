@@ -1,9 +1,9 @@
-import styles from "./project-detail-status.module.css";
+import { Status } from "@/shared/ui/status";
 
 export function ProjectDetailLoading() {
   return (
-    <main className={styles.status}>
-      <p role="status">불러오는 중...</p>
+    <main>
+      <Status role="status" message="불러오는 중..." />
     </main>
   );
 }

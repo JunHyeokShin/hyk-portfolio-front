@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
+import { Status } from "../status";
 import styles from "./markdown.module.css";
 
 export function Markdown({ source }: { source: string }) {
@@ -40,5 +41,5 @@ function MarkdownTable(props: ComponentProps<"table">) {
 
 function MarkdownError({ error }: { error: Error }) {
   console.error(error);
-  return <p role="alert">본문을 표시하지 못했습니다.</p>;
+  return <Status role="alert" message="본문을 표시하지 못했습니다." />;
 }

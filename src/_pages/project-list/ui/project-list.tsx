@@ -3,6 +3,7 @@
 import { useSuspenseInfiniteQuery } from "@tanstack/react-query";
 
 import { projectQueries } from "@/shared/api";
+import { Status } from "@/shared/ui/status";
 
 import { ProjectCard } from "./project-card";
 import styles from "./project-list.module.css";
@@ -24,11 +25,18 @@ export function ProjectList() {
           </li>
         ))}
       </ul>
-      {isFetchNextPageError && !isFetchingNextPage && <p role="alert">failed to load more projects</p>}
-      {hasNextPage && (
-        <button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
-          {isFetchingNextPage ? "loading..." : isFetchNextPageError ? "try again" : "load more"}
-        </button>
+      {isFetchNextPageError && !isFetchingNextPage ? (
+        <Status
+          role="alert"
+          message="프로젝트를 더 불러오지 못했습니다."
+          action={{ label: "다시 시도", onClick: fetchNextPage }}
+        />
+      ) : (
+        hasNextPage && (
+          <button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
+            {isFetchingNextPage ? "불러오는 중..." : "더 보기"}
+          </button>
+        )
       )}
     </>
   );

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { projectQueries } from "@/shared/api";
+import { Status } from "@/shared/ui/status";
 
 import { ProjectList } from "./project-list";
 import { ProjectListErrorBoundary } from "./project-list-error-boundary";
@@ -16,7 +17,7 @@ export function ProjectListPage() {
     <main>
       <h1>my finished projects</h1>
       <ProjectListErrorBoundary>
-        <Suspense fallback={<p>loading...</p>}>
+        <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
           <PrefetchedProjectList />
         </Suspense>
       </ProjectListErrorBoundary>
