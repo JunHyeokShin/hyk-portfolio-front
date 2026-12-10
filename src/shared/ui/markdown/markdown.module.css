@@ -103,15 +103,12 @@
   border-radius: 20%;
 }
 
-.markdown :global(.task-list-item):has(> input:checked, > p > input:checked)::after {
+.checkIcon {
   position: absolute;
   inset-block-start: calc(var(--checkbox-block-start) - var(--checkbox-size));
   inset-inline-start: calc(var(--checkbox-inline-start) - var(--checkbox-size) / 4);
   width: calc(var(--checkbox-size) * 2);
   height: calc(var(--checkbox-size) * 2);
-  content: "";
-  background-color: currentColor;
-  mask: url("./check.svg") center / contain no-repeat;
 }
 
 .markdown blockquote {
