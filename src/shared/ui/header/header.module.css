@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.title {
+  display: flex;
+  gap: 0.2em;
+  align-items: center;
+  font-size: var(--text-4xl);
+}
+
+.logo {
+  flex-shrink: 0;
+  width: auto;
+  height: 1em;
+}
+
+.contact {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(var(--text-base) * 0.25);
+  margin-block-start: calc(var(--text-4xl) * 0.1);
+  color: var(--color-fg-muted);
+}
+
+.icon {
+  width: auto;
+  height: var(--text-lg);
+}

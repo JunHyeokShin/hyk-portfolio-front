@@ -2,21 +2,25 @@ import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query
 import { Suspense } from "react";
 
 import { projectQueries } from "@/shared/api";
+import { Header } from "@/shared/ui/header";
 import { Status } from "@/shared/ui/status";
 
 import { ProjectList } from "./project-list";
 import { ProjectListErrorBoundary } from "./project-list-error-boundary";
+import styles from "./project-list-page.module.css";
 
 export function ProjectListPage() {
   return (
-    <main>
-      <h1>my finished projects</h1>
-      <ProjectListErrorBoundary>
-        <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
-          <PrefetchedProjectList />
-        </Suspense>
-      </ProjectListErrorBoundary>
-    </main>
+    <div className={styles.page}>
+      <Header />
+      <main>
+        <ProjectListErrorBoundary>
+          <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
+            <PrefetchedProjectList />
+          </Suspense>
+        </ProjectListErrorBoundary>
+      </main>
+    </div>
   );
 }
 

@@ -1,0 +1,5 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--text-4xl) * 0.67);
+}
