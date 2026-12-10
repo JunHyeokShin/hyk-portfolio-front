@@ -15,7 +15,7 @@ export function ProjectListPage() {
       <Header />
       <main>
         <ProjectListErrorBoundary>
-          <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
+          <Suspense fallback={<Status role="status" message="Loading..." />}>
             <PrefetchedProjectList />
           </Suspense>
         </ProjectListErrorBoundary>

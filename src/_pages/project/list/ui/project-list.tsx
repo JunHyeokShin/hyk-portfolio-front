@@ -28,13 +28,13 @@ export function ProjectList() {
       {isFetchNextPageError && !isFetchingNextPage ? (
         <Status
           role="alert"
-          message="프로젝트를 더 불러오지 못했습니다."
-          action={{ label: "다시 시도", onClick: fetchNextPage }}
+          message="Failed to load more projects."
+          action={{ label: "Try again", onClick: fetchNextPage }}
         />
       ) : (
         hasNextPage && (
           <button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
-            {isFetchingNextPage ? "불러오는 중..." : "더 보기"}
+            {isFetchingNextPage ? "Loading..." : "Load more"}
           </button>
         )
       )}

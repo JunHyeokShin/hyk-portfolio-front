@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export function ProjectNotFound() {
   return (
     <main>
-      <Status role="alert" message="프로젝트를 찾을 수 없습니다." action={{ label: "목록으로 돌아가기", href: "/" }} />
+      <Status role="alert" message="Project not found." action={{ label: "Back to list", href: "/" }} />
     </main>
   );
 }

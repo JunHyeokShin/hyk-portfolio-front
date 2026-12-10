@@ -57,5 +57,5 @@ function MarkdownInput(props: ComponentProps<"input">) {
 
 function MarkdownError({ error }: { error: Error }) {
   console.error(error);
-  return <Status role="alert" message="본문을 표시하지 못했습니다." />;
+  return <Status role="alert" message="This content can't be displayed." />;
 }

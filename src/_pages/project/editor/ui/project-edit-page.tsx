@@ -14,7 +14,7 @@ export function ProjectEditPage({ params }: PageProps<"/projects/[slug]/edit">) 
   return (
     <main>
       <h1>edit project</h1>
-      <Suspense fallback={<Status role="status" message="불러오는 중..." />}>
+      <Suspense fallback={<Status role="status" message="Loading..." />}>
         {params.then(({ slug }) => (
           <ProjectEditForm slug={slug} />
         ))}
