@@ -25,7 +25,7 @@ const options: MDXRemoteOptions = {
 const components = { a: MarkdownLink, table: MarkdownTable, input: MarkdownInput };
 
 function MarkdownLink({ href = "", ...props }: ComponentProps<"a">) {
-  if (/^(#|mailto:|tel:)/.test(href)) {
+  if (href.startsWith("#")) {
     return <a href={href} {...props} />;
   }
   return <a href={href} target="_blank" {...props} />;
