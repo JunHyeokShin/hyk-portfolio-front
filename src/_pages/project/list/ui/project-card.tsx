@@ -2,9 +2,10 @@
 
 import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { ProjectSummaryResponse } from "@/shared/api";
+import { gsap, useGSAP } from "@/shared/lib/gsap";
 
 import defaultThumbnail from "./default-thumbnail.webp";
 import styles from "./project-card.module.css";
@@ -20,13 +21,32 @@ export function ProjectCard({
   loading?: ImageProps["loading"];
 }) {
   const { slug, title, thumbnail, description } = project;
+  const cardRef = useRef<HTMLAnchorElement>(null);
   const [failed, setFailed] = useState(false);
 
   const src = thumbnail && !failed ? thumbnail : defaultThumbnail;
   const unoptimized = typeof src === "string" && !src.startsWith(OPTIMIZABLE_IMAGE_BASE_URL);
 
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        cardRef.current,
+        { yPercent: 15, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.5,
+          ease: "power2.out",
+          scrollTrigger: { trigger: cardRef.current, start: "top 85%", once: true },
+        },
+      );
+    });
+  });
+
   return (
-    <Link href={`/projects/${slug}`} className={styles.card}>
+    <Link href={`/projects/${slug}`} className={styles.card} ref={cardRef}>
       <div className={styles.thumbnail}>
         <Image
           src={src}
