@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER, type PHASE_TYPE } from "next/constants";
 
 const nextConfig = (phase: PHASE_TYPE): NextConfig => ({
+  allowedDevOrigins: ["172.30.1.*", "192.168.0.*"],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
