@@ -1,0 +1,9 @@
+.text {
+  display: block;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .text {
+    visibility: hidden;
+  }
+}

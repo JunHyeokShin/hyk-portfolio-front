@@ -1,19 +1,26 @@
+import { FadeIn } from "@/shared/ui/fade-in";
+import { RevealText } from "@/shared/ui/reveal-text";
+
 import styles from "./header.module.css";
 
 export function Header() {
   return (
     <header className={styles.header}>
       <h1 className={styles.title}>
-        <Logo className={styles.logo} />
-        Portfolio
+        <FadeIn>
+          <Logo className={styles.logo} />
+        </FadeIn>
+        <RevealText>Portfolio</RevealText>
       </h1>
       <div className={styles.contact}>
-        <a href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
-          <GitHubIcon className={styles.icon} />
-        </a>
-        <a href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
-          <MailIcon className={styles.icon} />
-        </a>
+        <FadeIn>
+          <a href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
+            <GitHubIcon className={styles.icon} />
+          </a>
+          <a href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
+            <MailIcon className={styles.icon} />
+          </a>
+        </FadeIn>
       </div>
     </header>
   );

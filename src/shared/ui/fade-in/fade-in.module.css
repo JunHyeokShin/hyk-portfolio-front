@@ -1,0 +1,9 @@
+.wrapper {
+  display: contents;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .wrapper > * {
+    opacity: 0;
+  }
+}
