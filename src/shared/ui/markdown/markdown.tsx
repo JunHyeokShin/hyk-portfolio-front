@@ -3,14 +3,17 @@ import type { ComponentProps } from "react";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
-import { Status } from "../status";
+import { RevealText } from "@/shared/ui/reveal-text";
+import { Status } from "@/shared/ui/status";
+
+import { MarkdownArticle } from "./markdown-article";
 import styles from "./markdown.module.css";
 
 export function Markdown({ source }: { source: string }) {
   return (
-    <article className={styles.markdown}>
+    <MarkdownArticle>
       <MDXRemote source={source} options={options} components={components} onError={MarkdownError} />
-    </article>
+    </MarkdownArticle>
   );
 }
 
@@ -22,7 +25,15 @@ const options: MDXRemoteOptions = {
   },
 };
 
-const components = { a: MarkdownLink, table: MarkdownTable, input: MarkdownInput };
+const components = { h1: MarkdownHeading1, a: MarkdownLink, table: MarkdownTable, input: MarkdownInput };
+
+function MarkdownHeading1({ children, ...props }: ComponentProps<"h1">) {
+  return (
+    <h1 {...props}>
+      <RevealText>{children}</RevealText>
+    </h1>
+  );
+}
 
 function MarkdownLink({ href = "", ...props }: ComponentProps<"a">) {
   if (href.startsWith("#")) {

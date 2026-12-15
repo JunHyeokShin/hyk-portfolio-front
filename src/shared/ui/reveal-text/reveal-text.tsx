@@ -1,7 +1,7 @@
 "use client";
 
 import { SplitText } from "gsap/SplitText";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
 import { gsap, useGSAP } from "@/shared/lib/gsap";
 
@@ -9,7 +9,7 @@ import styles from "./reveal-text.module.css";
 
 gsap.registerPlugin(SplitText);
 
-export function RevealText({ children }: { children: string }) {
+export function RevealText({ children }: { children: ReactNode }) {
   const textRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(() => {
@@ -19,25 +19,27 @@ export function RevealText({ children }: { children: string }) {
       SplitText.create(textRef.current, {
         type: "lines words chars",
         mask: "lines",
-        aria: "none",
         autoSplit: true,
         onSplit(self) {
           self.words.forEach(preserveKerning);
-          return gsap.from(self.chars, { yPercent: 100, duration: 1, ease: "power2.out", stagger: 0.05 });
+          return gsap.from(self.chars, {
+            yPercent: 100,
+            duration: 1,
+            ease: "power2.out",
+            stagger: 0.05,
+            onComplete: () => self.revert(),
+          });
         },
       });
 
-      gsap.set(textRef.current, { visibility: "visible" });
+      gsap.set(textRef.current, { opacity: 1 });
     });
   });
 
   return (
-    <>
-      <span className="sr-only">{children}</span>
-      <span className={styles.text} ref={textRef} aria-hidden="true">
-        {children}
-      </span>
-    </>
+    <span className={styles.text} ref={textRef}>
+      {children}
+    </span>
   );
 }
 

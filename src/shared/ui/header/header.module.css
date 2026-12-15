@@ -25,6 +25,13 @@
   color: var(--color-fg-muted);
 }
 
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .logo,
+  .contact {
+    opacity: 0;
+  }
+}
+
 .icon {
   width: auto;
   height: var(--text-lg);

@@ -1,26 +1,43 @@
-import { FadeIn } from "@/shared/ui/fade-in";
+"use client";
+
+import { useRef } from "react";
+
+import { gsap, useGSAP } from "@/shared/lib/gsap";
 import { RevealText } from "@/shared/ui/reveal-text";
 
 import styles from "./header.module.css";
 
 export function Header() {
+  const headerRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          `.${styles.logo}, .${styles.contact}`,
+          { opacity: 0 },
+          { opacity: 1, duration: 1.5, ease: "power1.out" },
+        );
+      });
+    },
+    { scope: headerRef },
+  );
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} ref={headerRef}>
       <h1 className={styles.title}>
-        <FadeIn>
-          <Logo className={styles.logo} />
-        </FadeIn>
+        <Logo className={styles.logo} />
         <RevealText>Portfolio</RevealText>
       </h1>
       <div className={styles.contact}>
-        <FadeIn>
-          <a href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
-            <GitHubIcon className={styles.icon} />
-          </a>
-          <a href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
-            <MailIcon className={styles.icon} />
-          </a>
-        </FadeIn>
+        <a href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
+          <GitHubIcon className={styles.icon} />
+        </a>
+        <a href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
+          <MailIcon className={styles.icon} />
+        </a>
       </div>
     </header>
   );

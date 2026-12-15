@@ -4,6 +4,6 @@
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .text {
-    visibility: hidden;
+    opacity: 0;
   }
 }

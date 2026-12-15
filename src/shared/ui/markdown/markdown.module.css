@@ -4,6 +4,12 @@
   overflow-wrap: break-word;
 }
 
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .markdown > :not(h1) {
+    opacity: 0;
+  }
+}
+
 .markdown * {
   margin: revert;
 }
