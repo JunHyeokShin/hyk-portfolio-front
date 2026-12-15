@@ -38,9 +38,14 @@
   }
 
   body {
+    --font-weight: 300;
+    --color-emphasis: var(--color-fg-strong);
+
     padding-block: var(--page-padding-block);
     padding-inline: var(--page-padding-inline);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight);
     color: var(--color-fg);
     background-color: var(--color-bg);
   }
@@ -50,16 +55,54 @@
   h3,
   h4,
   h5,
-  h6 {
-    font-weight: 400;
-    line-height: 1.2;
+  h6,
+  th {
+    --font-weight: 400;
+
+    font-weight: var(--font-weight);
     color: var(--color-fg-strong);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.2;
     letter-spacing: -0.03em;
     word-break: keep-all;
   }
 
+  b,
+  strong {
+    font-weight: calc(var(--font-weight) + 200);
+    color: var(--color-emphasis);
+  }
+
+  del,
+  s {
+    --color-emphasis: currentColor;
+
+    color: var(--color-fg-muted);
+  }
+
   a {
     color: inherit;
+  }
+
+  button {
+    padding: 0;
+    color: inherit;
+    text-decoration-line: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  button:disabled {
+    color: var(--color-fg-muted);
+    cursor: default;
   }
 
   sub,

@@ -23,14 +23,10 @@ export function Status({
 
 function Action({ action }: { action: StatusAction }) {
   if ("href" in action) {
-    return (
-      <Link href={action.href} className={styles.action}>
-        {action.label}
-      </Link>
-    );
+    return <Link href={action.href}>{action.label}</Link>;
   }
   return (
-    <button type="button" onClick={() => action.onClick()} className={styles.action}>
+    <button type="button" onClick={() => action.onClick()}>
       {action.label}
     </button>
   );

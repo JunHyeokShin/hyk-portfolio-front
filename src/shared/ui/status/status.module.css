@@ -3,15 +3,4 @@
   flex-direction: column;
   align-items: start;
   gap: 1em;
-  font-size: var(--text-base);
-  font-weight: 300;
-}
-
-.action {
-  padding: 0;
-  color: inherit;
-  text-decoration-line: underline;
-  cursor: pointer;
-  background: none;
-  border: none;
 }

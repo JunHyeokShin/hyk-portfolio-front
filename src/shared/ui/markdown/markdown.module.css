@@ -1,8 +1,6 @@
 .markdown {
   --radius: calc(var(--text-base) * 0.25);
 
-  font-size: var(--text-base);
-  font-weight: 300;
   overflow-wrap: break-word;
 }
 
@@ -48,18 +46,6 @@
 .markdown h6 {
   font-size: var(--text-base);
   scroll-margin-block-start: 2.33em;
-}
-
-.markdown b,
-.markdown strong,
-.markdown th {
-  font-weight: 500;
-  color: var(--color-fg-strong);
-}
-
-.markdown del,
-.markdown s {
-  color: var(--color-fg-muted);
 }
 
 .markdown :not(pre) > code {
