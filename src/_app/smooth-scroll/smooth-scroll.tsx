@@ -23,5 +23,16 @@ export function SmoothScroll() {
 
   useLenis(ScrollTrigger.update);
 
-  return <ReactLenis root options={{ allowNestedScroll: true, anchors: true, autoRaf: false }} ref={lenisRef} />;
+  return (
+    <ReactLenis
+      root
+      options={{
+        allowNestedScroll: true,
+        anchors: true,
+        autoRaf: false,
+        virtualScroll: ({ event }) => !event.shiftKey,
+      }}
+      ref={lenisRef}
+    />
+  );
 }
