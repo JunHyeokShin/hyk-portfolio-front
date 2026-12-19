@@ -18,7 +18,7 @@ export function Header() {
         gsap.fromTo(
           `.${styles.logo}, .${styles.contact}`,
           { opacity: 0 },
-          { opacity: 1, duration: 1.5, ease: "power1.out" },
+          { opacity: 1, delay: 0.3, duration: 0.5, ease: "power1.out" },
         );
       });
     },

@@ -24,9 +24,9 @@ export function RevealText({ children }: { children: ReactNode }) {
           self.words.forEach(preserveKerning);
           return gsap.from(self.chars, {
             yPercent: 100,
-            duration: 1,
+            duration: 0.5,
             ease: "power2.out",
-            stagger: 0.05,
+            stagger: 0.02,
             onComplete: () => self.revert(),
           });
         },
