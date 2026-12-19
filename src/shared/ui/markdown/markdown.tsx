@@ -6,14 +6,18 @@ import remarkGfm from "remark-gfm";
 import { RevealText } from "@/shared/ui/reveal-text";
 import { Status } from "@/shared/ui/status";
 
+import { expressiveCode, ExpressiveCodeScript } from "./expressive-code";
 import { MarkdownArticle } from "./markdown-article";
 import styles from "./markdown.module.css";
 
 export function Markdown({ source }: { source: string }) {
   return (
-    <MarkdownArticle>
-      <MDXRemote source={source} options={options} components={components} onError={MarkdownError} />
-    </MarkdownArticle>
+    <>
+      <MarkdownArticle>
+        <MDXRemote source={source} options={options} components={components} onError={MarkdownError} />
+      </MarkdownArticle>
+      <ExpressiveCodeScript />
+    </>
   );
 }
 
@@ -21,7 +25,7 @@ const options: MDXRemoteOptions = {
   mdxOptions: {
     format: "md",
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug],
+    rehypePlugins: [rehypeSlug, expressiveCode],
   },
 };
 
