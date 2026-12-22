@@ -32,10 +32,10 @@ export function Header() {
         <RevealText>Portfolio</RevealText>
       </h1>
       <div className={styles.contact}>
-        <a href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
+        <a className={styles.button} href="https://github.com/JunHyeokShin" target="_blank" title="GitHub">
           <GitHubIcon className={styles.icon} />
         </a>
-        <a href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
+        <a className={styles.button} href="mailto:junhyeok001010@gmail.com" target="_blank" title="Send email">
           <MailIcon className={styles.icon} />
         </a>
       </div>

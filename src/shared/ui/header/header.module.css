@@ -9,6 +9,8 @@
   gap: 0.2em;
   align-items: center;
   font-size: var(--text-4xl);
+  cursor: default;
+  user-select: none;
 }
 
 .logo {
@@ -20,9 +22,27 @@
 .contact {
   display: flex;
   flex-shrink: 0;
-  gap: calc(var(--text-base) * 0.25);
-  margin-block-start: calc(var(--text-4xl) * 0.1);
   color: var(--color-fg-muted);
+}
+
+.button {
+  padding: calc(var(--text-base) * 0.25);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-fg);
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+  }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -34,5 +54,5 @@
 
 .icon {
   width: auto;
-  height: var(--text-lg);
+  height: var(--text-xl);
 }

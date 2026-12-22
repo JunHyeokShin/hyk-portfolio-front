@@ -27,6 +27,8 @@
     --color-fg-muted: light-dark(lch(45 0 0), lch(55 0 0));
     --color-border: light-dark(lch(75 0 0), lch(25 0 0));
 
+    --radius-sm: calc(var(--text-base) * 0.25);
+
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

@@ -10,10 +10,15 @@ import rehypeExpressiveCode, {
 
 const options: RehypeExpressiveCodeOptions = {
   themes: ["github-dark"],
-  plugins: [pluginCopyButtonSize(), pluginCollapsibleSections(), pluginCollapsibleSectionsIcon(), pluginLineNumbers()],
+  plugins: [
+    pluginCopyButtonStyles(),
+    pluginCollapsibleSections(),
+    pluginCollapsibleSectionsIcon(),
+    pluginLineNumbers(),
+  ],
   customCreateRenderer: async () => ({ ...(await getRenderer()), jsModules: [] }),
   styleOverrides: {
-    borderRadius: "calc(var(--text-base) * 0.25)",
+    borderRadius: "var(--radius-sm)",
     borderWidth: "0",
     codeFontFamily: "var(--font-mono)",
     codeFontSize: "var(--text-sm)",
@@ -30,6 +35,7 @@ const options: RehypeExpressiveCodeOptions = {
     uiPaddingInline: "1em",
     frames: {
       frameBoxShadowCssValue: "none",
+      inlineButtonForeground: "lch(55 0 0)",
     },
     textMarkers: {
       lineMarkerAccentWidth: "1px",
@@ -63,21 +69,22 @@ function getRenderer() {
   return rendererPromise;
 }
 
-function pluginCopyButtonSize() {
+function pluginCopyButtonStyles() {
   return definePlugin({
-    name: "copy-button-size",
+    name: "copy-button-styles",
     baseStyles: `
       .frame {
-        --copy-button-size: calc(var(--text-sm) * 2);
+        --copy-button-size: calc(var(--text-base) * 1.5);
       }
 
       .copy button {
         width: var(--copy-button-size);
         height: var(--copy-button-size);
+        border-radius: var(--radius-sm);
       }
 
       .copy button::after {
-        margin: calc(var(--copy-button-size) / 4);
+        margin: calc(var(--copy-button-size) / 6);
       }
 
       :nth-child(1 of .ec-line) .code {

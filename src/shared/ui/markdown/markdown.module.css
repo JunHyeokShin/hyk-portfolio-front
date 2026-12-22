@@ -1,6 +1,4 @@
 .markdown {
-  --radius: calc(var(--text-base) * 0.25);
-
   overflow-wrap: break-word;
 }
 
@@ -130,7 +128,7 @@
 .markdown img {
   margin-inline: auto;
   background-color: light-dark(lch(100 0 0), lch(95 0 0));
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 .tableWrapper {
