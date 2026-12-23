@@ -5,17 +5,11 @@ import rehypeExpressiveCode, {
   createRenderer,
   definePlugin,
   type RehypeExpressiveCodeOptions,
-  type RehypeExpressiveCodeRenderer,
 } from "rehype-expressive-code";
 
 const options: RehypeExpressiveCodeOptions = {
   themes: ["github-dark"],
-  plugins: [
-    pluginCopyButtonStyles(),
-    pluginCollapsibleSections(),
-    pluginCollapsibleSectionsIcon(),
-    pluginLineNumbers(),
-  ],
+  plugins: [pluginCollapsibleSections(), pluginLineNumbers(), pluginCustomStyles()],
   customCreateRenderer: async () => ({ ...(await getRenderer()), jsModules: [] }),
   styleOverrides: {
     borderRadius: "var(--radius-sm)",
@@ -52,30 +46,43 @@ const options: RehypeExpressiveCodeOptions = {
   },
 };
 
-export const expressiveCode: [typeof rehypeExpressiveCode, RehypeExpressiveCodeOptions] = [
-  rehypeExpressiveCode,
-  options,
-];
+export const expressiveCode: [typeof rehypeExpressiveCode, typeof options] = [rehypeExpressiveCode, options];
 
 export async function ExpressiveCodeScript() {
   const { jsModules } = await getRenderer();
-  if (jsModules.length === 0) return null;
   return <Script id="expressive-code">{jsModules.join("\n")}</Script>;
 }
 
-let rendererPromise: Promise<RehypeExpressiveCodeRenderer> | undefined;
+let renderer: ReturnType<typeof createRenderer> | undefined;
 
 function getRenderer() {
-  rendererPromise ??= createRenderer(options);
-  return rendererPromise;
+  return (renderer ??= createRenderer(options));
 }
 
-function pluginCopyButtonStyles() {
+function pluginCustomStyles() {
   return definePlugin({
-    name: "copy-button-styles",
+    name: "custom-styles",
     baseStyles: `
       .frame {
-        --copy-button-size: calc(var(--text-base) * 2);
+        --copy-button-size: calc(var(--ec-codeFontSize) * 2);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      pre,
+      .copy {
+        grid-row: 2;
+      }
+
+      .copy {
+        --copy-button-inset: calc(
+          var(--ec-codePadBlk) + (var(--ec-codeFontSize) * var(--ec-codeLineHt) - var(--copy-button-size)) / 2
+        );
+
+        inset-block-start: var(--copy-button-inset);
+        inset-inline-end: var(--copy-button-inset);
+        font-size: var(--ec-codeFontSize);
       }
 
       .copy [aria-live] {
@@ -88,11 +95,21 @@ function pluginCopyButtonStyles() {
         color: lch(55 0 0);
         background: none;
         border-radius: var(--radius-sm);
-        transition: color 0.2s ease, opacity 0.2s ease;
+        transition: none;
       }
 
-      .copy button:hover {
-        color: lch(85 0 0);
+      @media (prefers-reduced-motion: no-preference) {
+        .copy button {
+          transition:
+            color 0.2s ease,
+            opacity 0.2s ease;
+        }
+      }
+
+      @media (hover: hover) {
+        .copy button:hover {
+          color: lch(85 0 0);
+        }
       }
 
       .copy button:active {
@@ -107,14 +124,7 @@ function pluginCopyButtonStyles() {
       :nth-child(1 of .ec-line) .code {
         padding-inline-end: calc(var(--copy-button-size) + var(--ec-codePadInl));
       }
-    `,
-  });
-}
 
-function pluginCollapsibleSectionsIcon() {
-  return definePlugin({
-    name: "collapsible-sections-icon",
-    baseStyles: `
       .ec-section summary .code {
         display: flex;
         align-items: center;
@@ -122,8 +132,8 @@ function pluginCollapsibleSectionsIcon() {
 
       .ec-section summary .expand,
       .ec-section summary .collapse {
-        width: var(--text-sm);
-        height: var(--text-sm);
+        width: var(--ec-codeFontSize);
+        height: var(--ec-codeFontSize);
       }
     `,
   });
