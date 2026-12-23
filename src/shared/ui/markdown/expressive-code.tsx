@@ -35,7 +35,8 @@ const options: RehypeExpressiveCodeOptions = {
     uiPaddingInline: "1em",
     frames: {
       frameBoxShadowCssValue: "none",
-      inlineButtonForeground: "lch(55 0 0)",
+      inlineButtonBackground: "transparent",
+      inlineButtonForeground: "currentColor",
     },
     textMarkers: {
       lineMarkerAccentWidth: "1px",
@@ -74,17 +75,33 @@ function pluginCopyButtonStyles() {
     name: "copy-button-styles",
     baseStyles: `
       .frame {
-        --copy-button-size: calc(var(--text-base) * 1.5);
+        --copy-button-size: calc(var(--text-base) * 2);
+      }
+
+      .copy [aria-live] {
+        align-self: center;
       }
 
       .copy button {
         width: var(--copy-button-size);
         height: var(--copy-button-size);
+        color: lch(55 0 0);
+        background: none;
         border-radius: var(--radius-sm);
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .copy button:hover {
+        color: lch(85 0 0);
+      }
+
+      .copy button:active {
+        color: lch(95 0 0);
+        transition: none;
       }
 
       .copy button::after {
-        margin: calc(var(--copy-button-size) / 6);
+        margin: calc(var(--copy-button-size) / 4);
       }
 
       :nth-child(1 of .ec-line) .code {
