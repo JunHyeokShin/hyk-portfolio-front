@@ -44,6 +44,7 @@
 
 .button:active {
   color: var(--color-fg-strong);
+  transition: none;
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
