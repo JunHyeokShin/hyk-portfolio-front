@@ -117,6 +117,18 @@ function pluginCustomStyles() {
         transition: none;
       }
 
+      @media (hover: none) {
+        .copy button {
+          opacity: 1;
+        }
+      }
+
+      .frame:hover .copy button:not(:hover),
+      .frame:focus-within :focus-visible ~ .copy button:not(:hover),
+      .frame .copy .feedback.show ~ button:not(:hover) {
+        opacity: 1;
+      }
+
       .copy button::after {
         margin: calc(var(--copy-button-size) / 4);
       }
