@@ -26,23 +26,24 @@
 }
 
 .button {
-  padding: calc(var(--text-base) * 0.25);
+  padding: calc(var(--text-base) * 0.5);
   border-radius: var(--radius-sm);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .button {
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
+    transition: color 0.2s ease;
   }
 }
 
 @media (hover: hover) {
   .button:hover {
     color: var(--color-fg);
-    background-color: color-mix(in srgb, currentColor 15%, transparent);
   }
+}
+
+.button:active {
+  color: var(--color-fg-strong);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -54,5 +55,5 @@
 
 .icon {
   width: auto;
-  height: var(--text-xl);
+  height: var(--text-lg);
 }
