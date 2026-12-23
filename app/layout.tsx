@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { interTight, jetbrainsMono, pretendard } from "@/_app/fonts";
 import { QueryProvider } from "@/_app/query-client";
 import { SmoothScroll } from "@/_app/smooth-scroll";
+import { SpeedDial } from "@/shared/ui/speed-dial";
 
 export const metadata: Metadata = {
   title: {
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${interTight.variable} ${pretendard.variable} ${jetbrainsMono.variable}`}>
       <body>
         <SmoothScroll />
-        <QueryProvider>{children}</QueryProvider>
+        <div style={{ isolation: "isolate" }}>
+          <QueryProvider>{children}</QueryProvider>
+        </div>
+        <SpeedDial />
       </body>
     </html>
   );

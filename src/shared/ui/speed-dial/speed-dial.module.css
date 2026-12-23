@@ -1,0 +1,72 @@
+.speedDial {
+  position: fixed;
+  inset-block-end: var(--text-lg);
+  inset-inline-end: var(--text-lg);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: calc(var(--text-base) * 0.5);
+  pointer-events: none;
+}
+
+.speedDial[data-open="true"] {
+  pointer-events: auto;
+}
+
+.actions {
+  display: flex;
+  visibility: hidden;
+  flex-direction: column-reverse;
+  gap: calc(var(--text-base) * 0.5);
+}
+
+.speedDial[data-open="true"] .actions {
+  visibility: visible;
+}
+
+.button {
+  padding: calc(var(--text-base) * 0.5);
+  color: var(--color-fg-muted);
+  pointer-events: auto;
+  background-color: var(--color-bg-muted);
+  border-radius: 100%;
+}
+
+.actions .button {
+  scale: 0;
+}
+
+.speedDial[data-open="true"] .actions .button {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .actions {
+    transition: visibility 0.2s;
+  }
+
+  .button {
+    transition:
+      color 0.2s ease,
+      scale 0.2s ease;
+  }
+
+  .speedDial[data-open="true"] .actions .button {
+    transition-delay: 0s, calc((sibling-index() - 1) * 0.03s);
+  }
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-fg);
+  }
+}
+
+.button:active {
+  color: var(--color-fg-strong);
+  transition: none;
+}
+
+.icon {
+  width: auto;
+  height: var(--text-lg);
+}
