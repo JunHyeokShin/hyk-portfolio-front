@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { unstable_rethrow } from "next/navigation";
 
+import { KonamiShortcut } from "@/shared/ui/konami-shortcut";
 import { Markdown } from "@/shared/ui/markdown";
 import { ScrollToHash } from "@/shared/ui/scroll-to-hash";
 
@@ -24,6 +25,7 @@ export async function ProjectDetailPage({ params }: PageProps<"/projects/[slug]"
   return (
     <main>
       <ScrollToHash />
+      <KonamiShortcut href={`/projects/${project.slug}/edit`} />
       <Markdown source={project.content} />
     </main>
   );
