@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { RevealText } from "@/shared/ui/reveal-text";
 import { Status } from "@/shared/ui/status";
 
 import { getProject } from "../api/get-project";
+import styles from "./project-editor-page.module.css";
 import { ProjectForm } from "./project-form";
 
 export const metadata: Metadata = {
@@ -13,7 +15,9 @@ export const metadata: Metadata = {
 export function ProjectEditPage({ params }: PageProps<"/projects/[slug]/edit">) {
   return (
     <main>
-      <h1>edit project</h1>
+      <h1 className={styles.title}>
+        <RevealText>Edit Project</RevealText>
+      </h1>
       <Suspense fallback={<Status role="status" message="Loading..." />}>
         {params.then(({ slug }) => (
           <ProjectEditForm slug={slug} />
