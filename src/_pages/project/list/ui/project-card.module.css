@@ -18,23 +18,23 @@
   border-radius: var(--radius-sm);
 }
 
-.thumbnail img {
+.image {
   object-fit: cover;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .thumbnail img {
+  .image {
     transition: scale 0.2s ease;
   }
 }
 
 @media (hover: hover) {
-  .card:hover .thumbnail img {
+  .card:hover .image {
     scale: 1.05;
   }
 }
 
-.card:focus-visible .thumbnail img {
+.card:focus-visible .image {
   scale: 1.05;
 }
 

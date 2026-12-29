@@ -49,6 +49,7 @@ export function ProjectCard({
     <Link href={`/projects/${slug}`} className={styles.card} ref={cardRef}>
       <div className={styles.thumbnail}>
         <Image
+          className={styles.image}
           src={src}
           alt=""
           fill
