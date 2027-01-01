@@ -1,0 +1,27 @@
+.button {
+  padding: calc(var(--text-base) * 0.5);
+  color: lch(55 0 0);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: color 0.2s ease;
+  }
+}
+
+@media (hover: hover) {
+  .button:enabled:hover {
+    color: lch(85 0 0);
+  }
+}
+
+.button:enabled:active {
+  color: lch(95 0 0);
+  transition: none;
+}
+
+.icon {
+  width: auto;
+  height: var(--text-lg);
+}

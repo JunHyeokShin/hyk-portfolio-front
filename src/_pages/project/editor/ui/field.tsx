@@ -1,13 +1,30 @@
 import type { ReactNode } from "react";
 
-export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+import styles from "./field.module.css";
+
+export function Field({
+  id,
+  label,
+  error,
+  action,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div>
-      <label>
+      <label className={styles.label} htmlFor={id}>
         {label}
-        {children}
+        {error && <span role="alert"> — {error}</span>}
       </label>
-      {error && <p role="alert">{error}</p>}
+      <div className={styles.control}>
+        {children}
+        {action && <div className={styles.action}>{action}</div>}
+      </div>
     </div>
   );
 }

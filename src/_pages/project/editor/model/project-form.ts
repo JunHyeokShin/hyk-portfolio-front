@@ -14,10 +14,7 @@ export function parseProjectForm(formData: FormData) {
   };
 }
 
-export function toFormErrors(error: Error | null): Record<string, string> {
-  if (!error) {
-    return {};
-  }
+export function toFormErrors(error: Error, fallbackField = "form"): Record<string, string> {
   const problem = error instanceof ApiError ? error.problem : undefined;
   if (problem?.title === "UNAUTHORIZED") {
     return { apiKey: error.message };
@@ -28,5 +25,5 @@ export function toFormErrors(error: Error | null): Record<string, string> {
   if (problem?.errors?.length) {
     return Object.fromEntries(problem.errors.map(({ field, message }) => [field, message]));
   }
-  return { form: error.message };
+  return { [fallbackField]: error.message };
 }

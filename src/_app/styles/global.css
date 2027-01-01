@@ -25,6 +25,7 @@
     --color-fg: light-dark(lch(15 0 0), lch(85 0 0));
     --color-fg-strong: light-dark(lch(5 0 0), lch(95 0 0));
     --color-fg-muted: light-dark(lch(45 0 0), lch(55 0 0));
+    --color-fg-error: light-dark(lch(45 75 35), lch(55 75 35));
     --color-border: light-dark(lch(75 0 0), lch(25 0 0));
 
     --radius-sm: calc(var(--text-base) * 0.25);

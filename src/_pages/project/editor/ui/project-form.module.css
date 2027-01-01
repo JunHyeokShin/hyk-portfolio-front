@@ -1,0 +1,17 @@
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .form {
+    opacity: 0;
+  }
+}
+
+.fields {
+  display: contents;
+}
+
+.actions {
+  margin-block-start: 1em;
+}
+
+.error {
+  color: var(--color-fg-error);
+}
