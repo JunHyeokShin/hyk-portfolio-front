@@ -6,12 +6,10 @@ import { useRef, useState } from "react";
 
 import type { ProjectSummaryResponse } from "@/shared/api";
 import { gsap, useGSAP } from "@/shared/lib/gsap";
+import { isOptimizableImage } from "@/shared/lib/image-optimization";
 
 import defaultThumbnail from "./default-thumbnail.webp";
 import styles from "./project-card.module.css";
-
-// next.config.ts의 images.remotePatterns와 같은 기준이어야 함
-const OPTIMIZABLE_IMAGE_BASE_URL = new URL("/resources/", process.env.NEXT_PUBLIC_API_URL).href;
 
 export function ProjectCard({
   project,
@@ -25,7 +23,7 @@ export function ProjectCard({
   const [failed, setFailed] = useState(false);
 
   const src = thumbnail && !failed ? thumbnail : defaultThumbnail;
-  const unoptimized = typeof src === "string" && !src.startsWith(OPTIMIZABLE_IMAGE_BASE_URL);
+  const unoptimized = typeof src === "string" && !isOptimizableImage(src);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
